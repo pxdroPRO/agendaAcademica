@@ -1,0 +1,33 @@
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Instalar dependencias
+        working-directory: agenda_academica_flutter
+        run: flutter pub get
+
+      - name: Gerar APK
+        working-directory: agenda_academica_flutter
+        run: flutter build apk --release
+
+      - name: Salvar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: agenda-academica-apk
+          path: agenda_academica_flutter/build/app/outputs/flutter-apk/app-release.apk

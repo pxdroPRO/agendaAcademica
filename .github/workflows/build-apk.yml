@@ -1,3 +1,4 @@
+
 name: Gerar APK Android
 
 on:
@@ -9,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar codigo
         uses: actions/checkout@v4
@@ -17,6 +19,10 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+
+      - name: Criar estrutura Android
+        working-directory: agenda_academica_flutter
+        run: flutter create . --platforms=android --org br.com.agendaacademica
 
       - name: Instalar dependencias
         working-directory: agenda_academica_flutter

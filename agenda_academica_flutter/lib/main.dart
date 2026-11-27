@@ -452,7 +452,6 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
         label: Padding(padding: const EdgeInsets.all(12), child: Text(_saving ? 'Salvando...' : 'Salvar tarefa'))),
     ])));
   }
-}
 
 class ProfileScreen extends StatelessWidget {
   final String userName;
